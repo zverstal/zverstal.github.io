@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Парк & Пломбир — Apple HIG Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Minimal Notification Toast -->
+  <aside id="dynamicPill" class="dynamic-pill" aria-live="polite" aria-atomic="true">
+    <div class="pill-content">
+      <span class="pill-dot"></span>
+      <span id="pillMessage" class="pill-text">Товар добавлен в заказ</span>
+    </div>
+  </aside>
+
+  <!-- Navigation Bar -->
+  <header class="apple-navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="brand-glyph">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C8.686 2 6 4.686 6 8C6 9.65 6.666 11.144 7.747 12.243L12 22L16.253 12.243C17.334 11.144 18 9.65 18 8C18 4.686 15.314 2 12 2Z" fill="#E11D48" />
+            <circle cx="12" cy="7.5" r="2.2" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">Парк & Пломбир</span>
+          <span class="brand-subtitle">Павильоны в парке • 10:00–22:00</span>
+        </div>
+      </div>
+
+      <nav class="nav-links-desktop">
+        <a href="#menu" class="apple-nav-link active">Меню</a>
+        <a href="#park-map" class="apple-nav-link">Павильоны на карте</a>
+        <a href="#standards" class="apple-nav-link">О нас</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cartBtn" class="apple-cart-button" aria-label="Корзина покупок">
+          <svg class="cart-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Заказ</span>
+          <span id="cartCount" class="apple-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Editorial Restraint -->
+  <section class="apple-hero">
+    <div class="hero-shell">
+      <h1 class="hero-headline">Ремесленный пломбир <br>в городском парке</h1>
+      <p class="hero-subhead">
+        Свежие фермерские сливки, сезонные ягоды и вафли собственной выпечки. Оформите заказ онлайн и заберите в удобном павильоне без очереди.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#menu" class="apple-btn apple-btn-primary">
+          Смотреть меню
+        </a>
+        <a href="#park-map" class="apple-btn apple-btn-secondary">
+          Павильоны на карте
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Shell -->
+  <main class="content-shell">
+    <!-- Menu Section -->
+    <section id="menu" class="catalog-section">
+      <div class="catalog-header">
+        <div>
+          <h2 class="section-display">Коллекция вкусов</h2>
+          <p class="section-caption">Каждая порция создается вручную по авторской рецептуре</p>
+        </div>
+
+        <!-- Apple Search Field -->
+        <div class="apple-search-wrap">
+          <svg class="search-glyph" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="apple-search-field" placeholder="Поиск по меню..." autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Apple Segmented Control -->
+      <div class="segmented-control-wrapper">
+        <div class="segmented-control" id="categoryTabs" role="tablist">
+          <button class="segment-tab active" data-category="all" role="tab">Все вкусы</button>
+          <button class="segment-tab" data-category="classic" role="tab">Классика</button>
+          <button class="segment-tab" data-category="berry" role="tab">Ягоды & Сорбеты</button>
+          <button class="segment-tab" data-category="special" role="tab">Фирменные</button>
+          <button class="segment-tab" data-category="drinks" role="tab">Напитки & Кофе</button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="products-grid" id="menuGrid">
+        <!-- Injected via app.js -->
+      </div>
+    </section>
+
+    <!-- Park Interactive Kiosks & Map Section (Full-Width Apple Maps Layout) -->
+    <section id="park-map" class="park-section">
+      <div class="section-title-wrap">
+        <h2 class="section-display">Павильоны в парке</h2>
+        <p class="section-caption">Выберите удобный павильон на карте парка или в списке ниже</p>
+      </div>
+
+      <!-- Full-Width Park Map -->
+      <div class="apple-maps-hero-card">
+        <!-- Vector Map Canvas -->
+        <div class="park-map-canvas-wrap">
+          <svg class="park-canvas-svg" viewBox="0 0 900 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="grassFillHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E8F4EC"/>
+                <stop offset="100%" stop-color="#D7EDE0"/>
+              </linearGradient>
+              <linearGradient id="lakeFillHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#CFE7FA"/>
+                <stop offset="100%" stop-color="#B2DAFA"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Park Terrain Background -->
+            <rect width="900" height="480" fill="url(#grassFillHero)"/>
+
+            <!-- Broad Park Avenues & Walking Paths -->
+            <path d="M 60 240 C 220 200 360 240 450 240 C 580 240 700 200 840 240" fill="none" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round"/>
+            <path d="M 60 240 C 220 200 360 240 450 240 C 580 240 700 200 840 240" fill="none" stroke="#F1EBE2" stroke-width="34" stroke-linecap="round"/>
+
+            <path d="M 450 40 L 450 440" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
+            <path d="M 450 40 L 450 440" fill="none" stroke="#F1EBE2" stroke-width="30" stroke-linecap="round"/>
+
+            <path d="M 180 80 Q 380 130 740 420" fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round"/>
+            <path d="M 180 80 Q 380 130 740 420" fill="none" stroke="#F1EBE2" stroke-width="20" stroke-linecap="round"/>
+
+            <!-- Swan Lake -->
+            <path d="M 590 70 C 700 35 810 80 790 170 C 760 230 650 215 580 170 C 550 135 550 90 590 70 Z" fill="url(#lakeFillHero)" stroke="#92C8F7" stroke-width="2"/>
+            <path d="M 630 115 Q 660 108 690 115" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+            <text x="670" y="175" font-size="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" fill="#1C5380">Лебединое озеро</text>
+
+            <!-- Central Fountain Basin -->
+            <circle cx="450" cy="240" r="50" fill="#FFFFFF"/>
+            <circle cx="450" cy="240" r="38" fill="#CFE7FA" stroke="#90CDF4" stroke-width="2"/>
+            <circle cx="450" cy="240" r="14" fill="#0071E3"/>
+            <text x="450" y="310" font-size="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" fill="#1D1D1F" font-weight="600">Главный фонтан</text>
+
+            <!-- Green Tree Clusters -->
+            <g opacity="0.7">
+              <circle cx="150" cy="130" r="22" fill="#99CEAA"/>
+              <circle cx="174" cy="145" r="17" fill="#84C097"/>
+              <circle cx="240" cy="360" r="26" fill="#99CEAA"/>
+              <circle cx="215" cy="380" r="18" fill="#84C097"/>
+              <circle cx="310" cy="90" r="20" fill="#99CEAA"/>
+              <circle cx="780" cy="320" r="28" fill="#99CEAA"/>
+              <circle cx="810" cy="345" r="20" fill="#84C097"/>
+            </g>
+
+            <!-- Attractions Park -->
+            <text x="780" y="390" font-size="12" font-family="-apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" fill="#5A6065" font-weight="600">Аттракционы</text>
+
+            <!-- Main Entrance -->
+            <rect x="40" y="215" width="12" height="50" rx="3" fill="#8E8E93"/>
+            <text x="46" y="200" font-size="11" font-family="-apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" fill="#6E6E73" font-weight="600">Вход</text>
+          </svg>
+
+          <!-- 4 Restrained Map Location Pins -->
+          <button type="button" class="apple-poi-pin active" data-kiosk-id="1" style="left: 50%; top: 43%;" aria-label="Павильон 1: Фонтан">
+            <span class="pin-pill"><span class="pin-idx">1</span> Фонтан</span>
+            <span class="pin-tail"></span>
+          </button>
+
+          <button type="button" class="apple-poi-pin" data-kiosk-id="2" style="left: 74%; top: 34%;" aria-label="Павильон 2: Причал">
+            <span class="pin-pill"><span class="pin-idx">2</span> Причал</span>
+            <span class="pin-tail"></span>
+          </button>
+
+          <button type="button" class="apple-poi-pin" data-kiosk-id="3" style="left: 84%; top: 68%;" aria-label="Павильон 3: Колесо">
+            <span class="pin-pill"><span class="pin-idx">3</span> Колесо</span>
+            <span class="pin-tail"></span>
+          </button>
+
+          <button type="button" class="apple-poi-pin" data-kiosk-id="4" style="left: 12%; top: 50%;" aria-label="Павильон 4: Вход">
+            <span class="pin-pill"><span class="pin-idx">4</span> Вход</span>
+            <span class="pin-tail"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kiosks Grid Below Map -->
+      <div class="kiosks-grid-row" id="kiosksContainer">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- Standards & Ingredients Section -->
+    <section id="standards" class="standards-section">
+      <div class="standards-inner">
+        <div class="standards-intro">
+          <h2 class="section-display">Чистые ингредиенты</h2>
+          <p class="section-caption">Честный состав без искусственных добавок и заменителей</p>
+        </div>
+
+        <div class="standards-columns">
+          <div class="standard-column">
+            <span class="standard-index">01</span>
+            <h3 class="standard-heading">Фермерские сливки 33%</h3>
+            <p class="standard-body">Цельное утреннее молоко от локальных ферм. Без растительных жиров и искусственных стабилизаторов.</p>
+          </div>
+          <div class="standard-column">
+            <span class="standard-index">02</span>
+            <h3 class="standard-heading">Спелые ягоды и сорбеты</h3>
+            <p class="standard-body">Отборные сезонные ягоды и фруктовые пюре. Мы не маскируем вкус химическими красителями и сиропами.</p>
+          </div>
+          <div class="standard-column">
+            <span class="standard-index">03</span>
+            <h3 class="standard-heading">Вафли собственной выпечки</h3>
+            <p class="standard-body">Рожки выпекаются в павильоне каждые два часа из карамельного теста на сливочном масле.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Apple iOS Bottom Sheet: Cart & Express Checkout -->
+  <div id="cartSheet" class="apple-sheet-scrim" aria-hidden="true">
+    <div class="apple-sheet" id="sheetContainer" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
+      <!-- Drag grabber bar -->
+      <div class="sheet-grabber-wrap" id="sheetGrabber">
+        <div class="sheet-grabber"></div>
+      </div>
+
+      <div class="sheet-header">
+        <h3 id="cartHeading" class="sheet-title">Ваш заказ</h3>
+        <button id="closeCartBtn" class="sheet-close-btn" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="sheet-body" id="cartItemsList">
+        <!-- Injected via app.js -->
+      </div>
+
+      <!-- Checkout Form -->
+      <div class="sheet-footer" id="cartFooter">
+        <div class="cart-total-row">
+          <span class="total-label">Итого к оплате:</span>
+          <span class="total-value" id="cartTotalSum">0 ₽</span>
+        </div>
+
+        <form id="appleOrderForm" class="apple-form">
+          <div class="form-field">
+            <label for="pickupSelect" class="field-label">Точка получения в парке:</label>
+            <div class="select-container">
+              <select id="pickupSelect" class="apple-input apple-select" required>
+                <option value="1">Павильон 1 — Главный фонтан</option>
+                <option value="2">Павильон 2 — Лодочный причал</option>
+                <option value="3">Павильон 3 — Колесо Обозрения</option>
+                <option value="4">Павильон 4 — Центральный вход</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-cols">
+            <div class="form-field">
+              <label for="clientName" class="field-label">Имя:</label>
+              <input type="text" id="clientName" class="apple-input" placeholder="Александр" required>
+            </div>
+            <div class="form-field">
+              <label for="clientPhone" class="field-label">Телефон:</label>
+              <input type="tel" id="clientPhone" class="apple-input" placeholder="+7 999 000-00-00" required>
+            </div>
+          </div>
+
+          <button type="submit" class="apple-btn apple-btn-primary btn-full checkout-submit-btn">
+            Подтвердить заказ • Оплата на месте
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple iOS Product Customizer Modal / Sheet -->
+  <div id="customizerSheet" class="apple-sheet-scrim" aria-hidden="true">
+    <div class="apple-sheet customizer-dialog" role="dialog" aria-modal="true">
+      <div class="sheet-grabber-wrap" id="customizerGrabber">
+        <div class="sheet-grabber"></div>
+      </div>
+
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="customizerTitle">Настроить десерт</h3>
+        <button id="closeCustomizerBtn" class="sheet-close-btn" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body customizer-body" id="customizerContent">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple Confirmation Sheet / Modal -->
+  <div id="orderSuccessSheet" class="apple-sheet-scrim" aria-hidden="true">
+    <div class="apple-sheet success-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-grabber-wrap">
+        <div class="sheet-grabber"></div>
+      </div>
+      <div class="success-content">
+        <div class="success-badge-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <h2 class="success-headline">Заказ принят</h2>
+        <div class="order-id-capsule" id="successOrderNum">#PK-2041</div>
+        <div class="success-details-card">
+          <div class="detail-row">
+            <span>Локация выдачи:</span>
+            <strong id="successLocationText">Киоск №1 — У Фонтана</strong>
+          </div>
+          <div class="detail-row">
+            <span>Ориентировочное время:</span>
+            <strong style="color: #34C759;">через 3-5 минут</strong>
+          </div>
+          <div class="detail-row">
+            <span>Сумма к оплате:</span>
+            <strong id="successSumText">0 ₽</strong>
+          </div>
+        </div>
+        <p class="success-note">Назовите номер заказа бариста при получении. Приятного аппетита и отличного дня в парке!</p>
+        <button id="successDoneBtn" class="apple-btn apple-btn-primary btn-full">
+          Готово
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="apple-footer">
+    <div class="footer-inner">
+      <div class="footer-lead">
+        <div class="footer-brand-title">Парк & Пломбир</div>
+        <p class="footer-legal">Ремесленный павильон мороженого и напитков в городском парке. Работаем ежедневно с 10:00 до 22:00.</p>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 Парк & Пломбир</span>
+        <span>Городской центральный парк</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
