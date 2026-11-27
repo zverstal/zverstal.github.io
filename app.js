@@ -308,8 +308,31 @@ const SVG_ICONS = {
       <circle cx="105" cy="80" r="1.5" fill="#3E2723"/>
       <circle cx="100" cy="70" r="1.5" fill="#3E2723"/>
     </svg>
-  `
 };
+
+// High-resolution, juicy food photography from Unsplash (curated & optimized)
+const PRODUCT_IMAGES = {
+  vanilla: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80",
+  strawberry: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=600&q=80",
+  chocolate: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80",
+  pistachio: "https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=600&q=80",
+  mango: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=600&q=80",
+  caramel: "https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=600&q=80",
+  mint: "https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=600&q=80",
+  cheesecake: "https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=600&q=80",
+  bubblegum: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80",
+  lemonade: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",
+  bumble: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80",
+  glace: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80"
+};
+
+function renderProductMedia(key, altText = "Пломбир") {
+  const imgSrc = PRODUCT_IMAGES[key];
+  if (imgSrc) {
+    return `<img src="${imgSrc}" alt="${altText}" class="card-product-photo" loading="lazy" decoding="async">`;
+  }
+  return SVG_ICONS[key] || SVG_ICONS.vanilla;
+}
 
 const PRODUCTS = [
   {
@@ -641,7 +664,7 @@ function renderMenu() {
     <article class="product-card" data-id="${item.id}">
       <div class="card-illustration-wrap">
         ${item.category === 'berry' && item.name.includes('Vegan') ? '<span class="product-chip chip-vegan">Vegan</span>' : ''}
-        ${SVG_ICONS[item.vectorKey] || SVG_ICONS.vanilla}
+        ${renderProductMedia(item.vectorKey, item.name)}
       </div>
       <div class="card-details">
         <span class="card-weight-tag">${item.weight}</span>
@@ -722,8 +745,8 @@ window.openCustomizer = function(productId) {
   customizerTitle.textContent = selectedItemForCustom.name;
 
   customizerContent.innerHTML = `
-    <div style="width: 140px; height: 140px; margin: 0 auto 16px; background: #f5f5f7; border-radius: 20px; display: flex; align-items: center; justify-content: center;">
-      ${SVG_ICONS[selectedItemForCustom.vectorKey] || SVG_ICONS.vanilla}
+    <div style="width: 140px; height: 140px; margin: 0 auto 16px; background: #f5f5f7; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+      ${renderProductMedia(selectedItemForCustom.vectorKey, selectedItemForCustom.name)}
     </div>
     <p style="font-size: 14px; color: #6e6e73; text-align: center; margin-bottom: 20px;">${selectedItemForCustom.desc}</p>
 
@@ -848,8 +871,8 @@ function updateCart() {
     cartItemsList.innerHTML = cart.map(item => `
       <div class="cart-item-row">
         <div class="cart-item-vector">
-          <div style="width: 44px; height: 44px;">
-            ${SVG_ICONS[item.vectorKey] || SVG_ICONS.vanilla}
+          <div style="width: 44px; height: 44px; border-radius: 10px; overflow: hidden;">
+            ${renderProductMedia(item.vectorKey, item.name)}
           </div>
         </div>
         <div class="cart-item-info">
