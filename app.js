@@ -327,10 +327,6 @@ const PRODUCT_IMAGES = {
 };
 
 function renderProductMedia(key, altText = "Пломбир") {
-  const imgSrc = PRODUCT_IMAGES[key];
-  if (imgSrc) {
-    return `<img src="${imgSrc}" alt="${altText}" class="card-product-photo" loading="lazy" decoding="async">`;
-  }
   return SVG_ICONS[key] || SVG_ICONS.vanilla;
 }
 
